@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* UX polish: tránh hiện caret/selection và giữ ring cho keyboard only */
+button,
+.ant-btn {
+  cursor: pointer;
+  user-select: none;
+  caret-color: transparent; /* không hiện con trỏ dạng I-beam trên nút */
+}
+
+/* Ẩn caret nhấp nháy trên mọi phần tử KHÔNG phải là vùng nhập liệu */
+/* Giữ nguyên caret cho input/textarea/select và contenteditable=true */
+:where(body)
+  *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+  caret-color: transparent;
+}
+
+/* Hiển thị lại caret trên input/textarea/select và các input của Ant Design
+   (caret-color là thuộc tính kế thừa nên cần override rõ ràng) */
+input,
+textarea,
+select,
+[contenteditable="true"],
+.ant-input,
+.ant-input-number-input,
+.ant-select-selection-search-input {
+  caret-color: auto !important;
+}
+
+/* Con trỏ dạng pointer cho các thành phần tương tác phổ biến */
+a,
+[role="button"],
+button,
+.ant-btn,
+.ant-switch,
+.ant-tabs-tab,
+.ant-menu-item,
+.ant-pagination-item,
+.ant-tag {
+  cursor: pointer;
+}
+
+/* Ẩn hiệu ứng focus khi click chuột nhưng vẫn giữ cho focus bằng bàn phím */
+.ant-btn:focus {
+  outline: none;
+}
+.ant-btn:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+
+/* Switch cũng có pointer rõ ràng */
+.ant-switch {
+  cursor: pointer;
+}
+
+/* Remove default bottom padding in AntD Sider and make children a flex column
+   so the account panel can stick to the bottom with no gap. */
+.sider-tight .ant-layout-sider-children {
+  /* Slight bottom breathing room so the account panel isn't glued to the edge */
+  padding-bottom: 8px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure the menu can scroll if needed and the bottom account block stays flush */
+.sider-tight .ant-menu {
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+/* Compact menu items in tight sider to fit more vertically */
+.sider-tight .ant-menu-item {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  line-height: 22px !important;
+  font-size: 13px;
+}
